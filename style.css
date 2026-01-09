@@ -1,0 +1,234 @@
+@charset "UTF-8";
+
+body {
+    margin: 0;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background-color: #fbf7e9;
+    color: #333;
+}
+
+/*　ヘッダー　*/
+.header {
+    padding: 10px 30px;
+    display: flex;
+    justify-content: space-between;
+    /*　左右に分ける　*/
+    align-items: center;
+}
+
+.header h1 a{
+    text-decoration: none;
+    color: inherit;
+    font-size: 16px;
+}
+
+.nav {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav li {
+    list-style: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+nav a{
+    text-decoration: none;
+    color: inherit;
+}
+
+.nav li:hover {
+    opacity: 0.6;
+}
+
+/*　メイン　*/
+.main {
+    text-align: center;
+    margin: 40px 0;
+}
+
+/* メイン下の文章 */
+.main li{
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 14px;
+    color: #9e4a00;
+}
+
+.main img {
+    width: 90%;
+    max-width: 500px;
+}
+
+.title-area01{
+    text-align: center;
+    margin-top: 100px;
+}
+
+.title-area01 h2{
+    color: #412001d8;
+    font-size: 20px;
+    margin-bottom: 2px; /* ← h2とpの間を狭く */
+    letter-spacing: 0.05em; /* 文字の間に隙間を作る*/
+}
+
+.title-area01 p {
+    color: #773a00;
+    opacity: 0.9; /* 文字の色素薄く */
+    margin-top: 0;
+    font-size: 15px;
+}
+
+/* カルーセル機能 */
+.carousel {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    overflow: hidden;
+    position: relative;
+    padding: 10px 0;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 1s ease;
+}
+
+.carousel-item {
+    flex: 0 0 calc((100% - 90px) / 3); /* ★PCでは3枚見せる */
+    margin: 0 15px;
+    transition: transform 0.3s;
+    box-sizing: border-box;
+}
+
+.carousel-item.active {
+    transform: scale(1.0);
+}
+
+.carousel img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* 画像に影をつける */
+.carousel-item.active img {
+  box-shadow: 0 6px 12px rgba(122,74,29,0.18);
+}
+
+
+/* ボタン */
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fdf8ee;
+  border: 1px solid #d8c7a7;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+  transition: all 0.25s ease;
+}
+
+.prev::before,
+.next::before {
+  content: "→";
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #7a4a1d;
+  line-height: 1;
+}
+
+.prev::before {
+  transform: rotate(180deg); /* 左向き */
+}
+
+.prev:hover,
+.next:hover {
+  background: #f3ead7;
+  transform: translateY(-50%) translateY(-2px);
+}
+
+.prev {
+  left: 0;
+}
+
+.next {
+  right: 0;
+}
+
+
+/* カレンダーの下の言葉 */
+.title-area02{
+    text-align: center;
+    font-size: 14px;
+    color: #8a6a3f;
+    margin-top: -20px;
+}
+
+.title-area02 p{
+    letter-spacing: 0.05em;
+}
+
+
+/*.fotter {
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+}
+*/
+
+#loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+#loading {
+  transition: opacity 1.5s ease;
+}
+
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* くるくる */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 5px solid #ddd;
+  border-top: 5px solid #9e4a00;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  margin-top: 12px;
+  font-family: 'Yusei Magic', sans-serif; /* はるかちゃんのサイトで使ってるやつ */
+  font-size: 14px;
+  color: #9e4a00;
+  letter-spacing: 2px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
